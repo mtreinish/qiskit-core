@@ -21,11 +21,11 @@ use qiskit_circuit::{
     operations::{Param, StandardGate},
 };
 use smallvec::{SmallVec, smallvec};
-
 use crate::permutation::{_append_cx_stage1, _append_cx_stage2};
 
 // A sequence of Lnn gates
 // Represents the return type for Lnn Synthesis algorithms
+#[cfg(feature = "py")]
 pub(crate) type LnnGatesVec = Vec<(StandardGate, SmallVec<[Param; 3]>, SmallVec<[Qubit; 2]>)>;
 
 /// A pattern denoted by Pj in [1] for odd number of qubits:
@@ -99,6 +99,7 @@ fn _create_patterns(n: usize) -> HashMap<(usize, usize), (usize, usize)> {
 }
 
 /// Appends correct phase gate during CZ synthesis
+#[cfg(feature = "py")]
 fn _append_phase_gate(pat_val: usize, gates: &mut LnnGatesVec, qubit: usize) {
     // Add phase gates: s, sdg or z
     let gate_id = pat_val % 4;
@@ -119,6 +120,7 @@ fn _append_phase_gate(pat_val: usize, gates: &mut LnnGatesVec, qubit: usize) {
 /// # Panics
 ///
 /// If `matrix` is not square.
+#[cfg(feature = "py")]
 pub(super) fn synth_cz_depth_line_mr_inner(matrix: ArrayView2<bool>) -> (usize, LnnGatesVec) {
     let num_qubits = matrix.raw_dim()[0];
     let pats = _create_patterns(num_qubits);

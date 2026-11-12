@@ -9,10 +9,13 @@
 // Any modifications or derivative works of this code must retain this
 // copyright notice, and modified files need to carry a notice indicating
 // that they have been altered from the originals.
-
+#[cfg(feature = "py")]
 use numpy::PyReadonlyArray2;
+#[cfg(feature = "py")]
 use pyo3::{PyResult, exceptions::PyValueError, pyfunction, pymodule};
+#[cfg(feature = "py")]
 use qiskit_circuit::{circuit_data::CircuitData, circuit_data::PyCircuitData, operations::Param};
+#[cfg(feature = "py")]
 mod cnot_phase_synth;
 mod cx_cz_depth_lnn;
 
@@ -29,6 +32,7 @@ pub(crate) mod cz_depth_lnn;
 ///     1. Dmitri Maslov, Martin Roetteler,
 ///        *Shorter stabilizer circuits via Bruhat decomposition and quantum circuit transformations*,
 ///        `arXiv:1705.09176 <https://arxiv.org/abs/1705.09176>`_.
+#[cfg(feature = "py")]
 #[pyfunction]
 #[pyo3(signature = (mat))]
 fn synth_cz_depth_line_mr(mat: PyReadonlyArray2<bool>) -> PyResult<PyCircuitData> {
@@ -44,6 +48,7 @@ fn synth_cz_depth_line_mr(mat: PyReadonlyArray2<bool>) -> PyResult<PyCircuitData
     Ok(CircuitData::from_standard_gates(num_qubits as u32, lnn_gates, Param::Float(0.0))?.into())
 }
 
+#[cfg(feature = "py")]
 #[pymodule(submodule, module = "qiskit._accelerate.synthesis")]
 pub mod linear_phase {
     #[pymodule_export]
